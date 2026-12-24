@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pvz3d-tts
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && mkdir -p model && curl -L -o model/ru_RU-irina-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/irina/medium/ru_RU-irina-medium.onnx && curl -L -o model/ru_RU-irina-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/irina/medium/ru_RU-irina-medium.onnx.json
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
